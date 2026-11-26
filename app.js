@@ -165,8 +165,12 @@ function mostrarErrorCita(mensaje) {
   error.hidden = !mensaje;
 }
 
+let enviandoCita = false;
 async function enviarPorWhatsApp(evento) {
   evento.preventDefault();
+  if (enviandoCita) return;
+  enviandoCita = true;
+  try {
   mostrarErrorCita("");
 
   const nombre = $("#nombre").value.trim();
@@ -181,6 +185,17 @@ async function enviarPorWhatsApp(evento) {
   }
   if (!fechaInput || !hora) {
     mostrarErrorCita("Elige una fecha y una hora para tu cita.");
+    return;
+  }
+  // No se aceptan fechas pasadas (el input tiene min=hoy, pero con novalidate se puede escribir a mano).
+  const hoy = new Date();
+  const hoyLocal = [
+    hoy.getFullYear(),
+    String(hoy.getMonth() + 1).padStart(2, "0"),
+    String(hoy.getDate()).padStart(2, "0")
+  ].join("-");
+  if (fechaInput < hoyLocal) {
+    mostrarErrorCita("Esa fecha ya pasó. Elige una fecha a partir de hoy.");
     return;
   }
   // Solo viernes (5), sábado (6) y domingo (0). Se usa mediodía local para evitar desfases de zona horaria.
@@ -227,6 +242,9 @@ async function enviarPorWhatsApp(evento) {
   const mensaje = partesMensaje.join(" ");
   const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
   window.open(url, "_blank", "noopener,noreferrer");
+  } finally {
+    enviandoCita = false;
+  }
 }
 
 function pintarDatosDelNegocio() {

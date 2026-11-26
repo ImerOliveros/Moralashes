@@ -17,6 +17,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font: 17px/1.6 Figtree, system-ui, sans-serif;
@@ -810,7 +811,8 @@ footer a {
 
   .galeria {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(3, 180px);
+    grid-template-rows: repeat(4, 180px);
+    grid-auto-rows: 180px;
     gap: 8px;
   }
 
@@ -834,6 +836,10 @@ footer a {
   .resenas-contenido .btn {
     width: 100%;
     justify-content: center;
+  }
+
+  section {
+    padding: 56px 0 20px;
   }
 
   form {
@@ -1014,10 +1020,40 @@ footer a {
 
 @media (max-width: 500px) {
   .grupo-botones .btn {
-    flex: 1 1 100%;
+    flex: 1 1 calc(50% - 6px);
     text-align: center;
   }
   .admin-cambio label {
     flex: 1 1 100%;
+  }
+  .admin-cambio .btn {
+    flex: 1 1 100%;
+  }
+}
+
+/* =========================
+   TABLET (751-1024px)
+========================= */
+
+@media (max-width: 1024px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nav-enlaces {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  #lista-servicios,
+  #lista-resenas,
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resenas-contenido {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

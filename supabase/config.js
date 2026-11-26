@@ -9,6 +9,3 @@ window.MORALASHES_SUPABASE = {
   anonKey: "sb_publishable_ioeA6np2hZV1FAObGWdSIA_9P3aAPUd"
 };
 
-// Correo de notificaciones del negocio (para el paso de Resend / Edge Function).
-// El correo de la novia de Imer se agrega después, sin rehacer nada.
-window.MORALASHES_NOTIFICACIONES = ["imeroliveros0@gmail.com"];
