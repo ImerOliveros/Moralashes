@@ -34,11 +34,11 @@
     rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap"
   >
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4" defer></script>
-  <script src="supabase/config.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="cuenta.js" defer></script>
+  <script src="supabase/config.js?v=2" defer></script>
+  <script src="app.js?v=2" defer></script>
+  <script src="cuenta.js?v=2" defer></script>
 </head>
 
 <body>
@@ -142,23 +142,23 @@
       <p id="cuenta-sesion" class="nota"></p>
       <p id="mensaje-cuenta" class="error-cita" role="alert" hidden></p>
 
-      <ol class="pasos-reserva">
-        <li class="paso-reserva">
+      <div class="pasos-reserva">
+        <article class="paso-reserva">
           <span class="paso-numero" aria-hidden="true">1</span>
           <h3>Crea tu cuenta</h3>
           <p>Tu nombre, tu correo y una contraseña. Un minuto y listo.</p>
-        </li>
-        <li class="paso-reserva">
+        </article>
+        <article class="paso-reserva">
           <span class="paso-numero" aria-hidden="true">2</span>
           <h3>Elige tu momento</h3>
           <p>Servicio, día y hora: viernes, sábado o domingo, de 10 a 6.</p>
-        </li>
-        <li class="paso-reserva">
+        </article>
+        <article class="paso-reserva">
           <span class="paso-numero" aria-hidden="true">3</span>
           <h3>Te confirmo por WhatsApp</h3>
           <p>Tu cita queda pendiente y te aviso por WhatsApp cuando esté confirmada.</p>
-        </li>
-      </ol>
+        </article>
+      </div>
 
       <div id="cuenta-sin-sesion">
         <form id="form-registro" class="form-cuenta" novalidate>

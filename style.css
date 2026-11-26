@@ -1265,6 +1265,19 @@ footer a {
 ========================= */
 
 @media (max-width: 750px) {
+  .whatsapp-flotante strong {
+    display: none;
+  }
+
+  .whatsapp-flotante {
+    width: 52px;
+    height: 52px;
+    justify-content: center;
+    padding: 0;
+    right: 14px;
+    bottom: 14px;
+  }
+
   section {
     padding: 72px 0 28px;
   }
