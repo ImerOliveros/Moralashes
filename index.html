@@ -49,6 +49,7 @@
         <a href="#resenas">Reseñas</a>
         <a href="#informacion">Ubicación</a>
         <a href="#cuenta">Mi cuenta</a>
+        <a href="#admin" id="nav-admin" hidden>Administración</a>
         <a class="btn btn-chico" href="#reservar">Pedir cita</a>
       </div>
     </nav>
@@ -177,6 +178,25 @@
       <p class="seccion-etiqueta">MIS CITAS</p>
       <h2>Tus citas</h2>
       <div id="lista-mis-citas"><p>Inicia sesión para ver tus citas.</p></div>
+    </section>
+
+    <section id="admin" hidden>
+      <p class="seccion-etiqueta">ADMINISTRACIÓN</p>
+      <h2>Administrar citas y clientas</h2>
+      <p class="nota">Solo visible para el administrador. Aquí ves todas las citas y todas las clientas registradas, sin entrar a Supabase.</p>
+      <p id="mensaje-admin" class="error-cita" role="alert" hidden></p>
+
+      <h3>Todas las citas</h3>
+      <div class="grupo-botones" role="group" aria-label="Filtrar citas">
+        <button type="button" class="btn btn-chico filtro-activo" data-filtro-admin="todas">Todas</button>
+        <button type="button" class="btn btn-chico" data-filtro-admin="pendiente">Pendientes</button>
+        <button type="button" class="btn btn-chico" data-filtro-admin="confirmada">Confirmadas</button>
+        <button type="button" class="btn btn-chico" data-filtro-admin="cancelada">Canceladas</button>
+      </div>
+      <div id="lista-admin-citas"><p>Cargando citas…</p></div>
+
+      <h3>Clientas registradas</h3>
+      <div id="lista-admin-usuarios"><p>Cargando clientas…</p></div>
     </section>
 
     <section id="reservar">

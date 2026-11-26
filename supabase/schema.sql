@@ -60,3 +60,16 @@ create policy "citas propias cancelar" on public.citas
 -- Se hace con un rol por correo en la app / Edge Function, no con RLS abierta.
 -- En la primera versión de prueba, el panel de admin usa la service_role key
 -- solo en el servidor (Edge Function), nunca en el navegador.
+
+-- Columna email en profiles, para que el admin vea el correo de cada clienta.
+alter table public.profiles add column if not exists email text;
+
+-- Administración: solo oliverosimer92@gmail.com ve y gestiona todas las citas
+-- y ve todos los perfiles. Cualquier otra cuenta solo ve lo suyo (políticas de arriba).
+create policy "admin ve perfiles" on public.profiles
+  for select using (auth.jwt() ->> 'email' = 'oliverosimer92@gmail.com');
+create policy "admin ve citas" on public.citas
+  for select using (auth.jwt() ->> 'email' = 'oliverosimer92@gmail.com');
+create policy "admin gestiona citas" on public.citas
+  for update using (auth.jwt() ->> 'email' = 'oliverosimer92@gmail.com')
+  with check (auth.jwt() ->> 'email' = 'oliverosimer92@gmail.com');

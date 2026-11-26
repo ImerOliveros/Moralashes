@@ -954,3 +954,70 @@ footer a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Administración y separación de botones */
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 14px 0 6px;
+}
+
+.cita .btn {
+  margin: 4px 0;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--on-accent);
+}
+
+.btn-secundario:hover {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+
+.filtro-activo {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+#admin h3 {
+  margin: 28px 0 8px;
+  font-size: 1.35rem;
+}
+
+.admin-cambio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-cambio label {
+  flex: 1 1 150px;
+}
+
+.admin-cambio .btn {
+  flex: 0 0 auto;
+}
+
+#cuenta-sin-sesion form .btn,
+#cuenta-con-sesion .btn,
+#form-cita .btn {
+  margin-top: 8px;
+}
+
+@media (max-width: 500px) {
+  .grupo-botones .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  .admin-cambio label {
+    flex: 1 1 100%;
+  }
+}
