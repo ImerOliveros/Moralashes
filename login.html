@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6fa">
+  <title>Iniciar sesión | Moralashes</title>
+  <meta
+    name="description"
+    content="Inicia sesión o crea tu cuenta en Moralashes para pedir tu cita de uñas, keratina o rizado de pestañas en Terrazas del Valle."
+  >
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="Iniciar sesión | Moralashes">
+  <meta property="og:description" content="Inicia sesión o crea tu cuenta en Moralashes, en Terrazas del Valle, Tijuana.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://imeroliveros.github.io/Moralashes/login.html">
+  <meta property="og:url" content="https://imeroliveros.github.io/Moralashes/login.html">
+  <meta property="og:image" content="https://imeroliveros.github.io/Moralashes/Imagen1.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+  >
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4" defer></script>
+  <script src="supabase/config.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="cuenta.js?v=3" defer></script>
+</head>
+
+<body data-pagina="login">
+  <header class="hero hero-compacto" id="inicio">
+    <nav aria-label="Navegación principal">
+      <a id="logo" href="index.html" aria-label="Moralashes, inicio">Moralashes</a>
+      <div class="nav-enlaces">
+        <a href="index.html#servicios">Servicios</a>
+        <a href="index.html#trabajos">Mis trabajos</a>
+        <a href="index.html#resenas">Reseñas</a>
+        <a href="index.html#informacion">Ubicación</a>
+        <a class="btn btn-chico" href="index.html">Volver a la página</a>
+      </div>
+    </nav>
+
+    <div class="hero-contenido">
+      <p class="etiqueta">MI CUENTA</p>
+      <h1>Qué bueno verte.</h1>
+      <p class="sub">
+        Inicia sesión o crea tu cuenta para pedir tu cita y ver tus citas.
+      </p>
+
+      <div class="picker">
+        <div id="esmaltes" role="radiogroup" aria-label="Elige el color de la portada"></div>
+        <p>Elige tu color favorito: <strong id="nombre-esmalte"></strong></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section id="cuenta">
+      <p class="seccion-etiqueta">TU CUENTA, TU CITA</p>
+      <h2>Entra y pide tu cita</h2>
+      <p class="nota">Crea tu cuenta una sola vez y reserva cuando quieras, sin escribir por WhatsApp cada vez. Tu cita queda guardada y te la confirmamos por WhatsApp.</p>
+      <p id="cuenta-aviso" class="nota" hidden></p>
+      <noscript><p class="nota">Para crear tu cuenta y reservar en la página necesitas activar JavaScript. Sin JavaScript, pide tu cita por WhatsApp.</p></noscript>
+      <p id="mensaje-cuenta" class="error-cita" role="alert" hidden></p>
+
+      <div class="pasos-reserva">
+        <article class="paso-reserva">
+          <span class="paso-numero" aria-hidden="true">1</span>
+          <h3>Crea tu cuenta</h3>
+          <p>Tu nombre, tu correo y una contraseña. Un minuto y listo.</p>
+        </article>
+        <article class="paso-reserva">
+          <span class="paso-numero" aria-hidden="true">2</span>
+          <h3>Elige tu momento</h3>
+          <p>Servicio, día y hora: viernes, sábado o domingo, de 10 a 6.</p>
+        </article>
+        <article class="paso-reserva">
+          <span class="paso-numero" aria-hidden="true">3</span>
+          <h3>Te confirmo por WhatsApp</h3>
+          <p>Tu cita queda pendiente y te aviso por WhatsApp cuando esté confirmada.</p>
+        </article>
+      </div>
+
+      <div id="cuenta-sin-sesion">
+        <form id="form-registro" class="form-cuenta" novalidate>
+          <h3>Crea tu cuenta</h3>
+          <p class="form-sub">Para pedir tu cita en la página y ver tus citas.</p>
+          <label for="registro-nombre"><span class="campo-etiqueta">Tu nombre</span>
+            <input id="registro-nombre" name="nombre" required autocomplete="name" placeholder="¿Cómo te llamamos?">
+          </label>
+          <label for="registro-telefono"><span class="campo-etiqueta">Teléfono</span>
+            <input id="registro-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Para avisarte por WhatsApp (opcional)">
+          </label>
+          <label for="registro-correo"><span class="campo-etiqueta">Correo</span>
+            <input id="registro-correo" name="correo" type="email" required autocomplete="email" placeholder="tu@correo.com">
+          </label>
+          <label for="registro-contrasena"><span class="campo-etiqueta">Contraseña</span>
+            <input id="registro-contrasena" name="contrasena" type="password" required autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+          </label>
+          <button class="btn" type="submit">Crear mi cuenta</button>
+        </form>
+
+        <form id="form-login" class="form-cuenta" novalidate>
+          <h3>Qué bueno verte</h3>
+          <p class="form-sub">Inicia sesión para ver tus citas y pedir una nueva.</p>
+          <label for="login-correo"><span class="campo-etiqueta">Correo</span>
+            <input id="login-correo" name="correo" type="email" required autocomplete="email" placeholder="tu@correo.com">
+          </label>
+          <label for="login-contrasena"><span class="campo-etiqueta">Contraseña</span>
+            <input id="login-contrasena" name="contrasena" type="password" required autocomplete="current-password" placeholder="Tu contraseña">
+          </label>
+          <button class="btn" type="submit">Iniciar sesión</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto"></footer>
+</body>
+</html>

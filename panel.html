@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf6fa">
+  <title>Mi cuenta | Moralashes</title>
+  <meta
+    name="description"
+    content="Tu panel en Moralashes: pide tu cita de uñas, keratina o rizado de pestañas y revisa tus citas en Terrazas del Valle."
+  >
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="Mi cuenta | Moralashes">
+  <meta property="og:description" content="Pide tu cita y revisa tus citas en Moralashes, en Terrazas del Valle, Tijuana.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://imeroliveros.github.io/Moralashes/panel.html">
+  <meta property="og:url" content="https://imeroliveros.github.io/Moralashes/panel.html">
+  <meta property="og:image" content="https://imeroliveros.github.io/Moralashes/Imagen1.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+  >
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4" defer></script>
+  <script src="supabase/config.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="cuenta.js?v=3" defer></script>
+</head>
+
+<body data-pagina="panel">
+  <header class="hero hero-compacto" id="inicio">
+    <nav aria-label="Navegación principal">
+      <a id="logo" href="index.html" aria-label="Moralashes, inicio">Moralashes</a>
+      <div class="nav-enlaces">
+        <a href="index.html">Inicio</a>
+        <a href="#reservar">Pedir cita</a>
+        <a href="#mis-citas">Mis citas</a>
+        <a href="#admin" id="nav-admin" hidden>Panel del salón</a>
+      </div>
+    </nav>
+
+    <div class="hero-contenido">
+      <p class="etiqueta">MI CUENTA</p>
+      <h1>Hola, qué bueno verte.</h1>
+      <p class="sub">
+        Pide tu cita y revisa tus citas en un solo lugar.
+      </p>
+
+      <div class="picker">
+        <div id="esmaltes" role="radiogroup" aria-label="Elige el color de la portada"></div>
+        <p>Elige tu color favorito: <strong id="nombre-esmalte"></strong></p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="panel">
+      <div class="panel-encabezado">
+        <p id="cuenta-sesion" class="nota"></p>
+        <button class="btn btn-secundario" type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
+      </div>
+      <p id="mensaje-cuenta" class="error-cita" role="alert" hidden></p>
+    </section>
+
+    <section id="reservar">
+      <p class="seccion-etiqueta">RESERVA TU CITA</p>
+      <h2>Elige tu momento</h2>
+      <p class="nota">Tu cita se guarda aquí y queda pendiente. Te confirmamos por WhatsApp. Atendemos viernes, sábado y domingo de 10:00 AM a 6:00 PM, en Terrazas del Valle.</p>
+      <p id="error-cita" class="error-cita" role="alert" hidden></p>
+
+      <form id="form-cita" novalidate>
+        <div class="form-cita-encabezado">
+          <h3>Tu cita, a tu medida</h3>
+          <p class="form-sub">Cuéntame qué te gustaría y cuándo, y la apartamos.</p>
+        </div>
+
+        <label for="nombre"><span class="campo-etiqueta">Tu nombre</span>
+          <input id="nombre" name="nombre" required autocomplete="name" placeholder="¿Cómo te llamamos?">
+        </label>
+
+        <label for="servicio"><span class="campo-etiqueta">¿Qué te hacemos hoy?</span>
+          <select id="servicio" name="servicio" required></select>
+          <span class="campo-ayuda">Uñas $350 · 1 h 30 min &nbsp;—&nbsp; Keratina $850 · 2 h &nbsp;—&nbsp; Rizado $280 · 45 min</span>
+        </label>
+
+        <div class="form-dos-columnas">
+          <label for="fecha"><span class="campo-etiqueta">El día</span>
+            <input id="fecha" name="fecha" type="date" required>
+          </label>
+          <label for="hora"><span class="campo-etiqueta">La hora</span>
+            <input id="hora" name="hora" type="time" min="10:00" max="18:00" required>
+          </label>
+        </div>
+
+        <label for="notas"><span class="campo-etiqueta">Cuéntame tu idea</span>
+          <textarea id="notas" name="notas" rows="3" placeholder="Color, diseño, referencia o lo que se te antoje…"></textarea>
+        </label>
+
+        <button class="btn btn-grande" type="submit">Pedir mi cita</button>
+      </form>
+    </section>
+
+    <section id="mis-citas">
+      <p class="seccion-etiqueta">MIS CITAS</p>
+      <h2>Tus citas, en un solo lugar</h2>
+      <p class="nota">Aquí aparecen tus citas: las pendientes, las confirmadas y las canceladas. Si necesitas cambiar algo, escríbeme por WhatsApp.</p>
+      <div id="lista-mis-citas"><p>Inicia sesión para ver tus citas.</p></div>
+    </section>
+
+    <section id="admin" hidden>
+      <p class="seccion-etiqueta">ADMINISTRACIÓN</p>
+      <h2>Panel del salón</h2>
+      <p class="nota">Todo lo del día en un vistazo: confirma, cambia o cancela sin entrar a Supabase.</p>
+      <p id="mensaje-admin" class="error-cita" role="alert" hidden></p>
+
+      <h3>Citas del salón</h3>
+      <div class="admin-barra">
+        <div class="grupo-botones" role="group" aria-label="Filtrar citas">
+          <button type="button" class="btn btn-chico filtro-activo" data-filtro-admin="todas">Todas</button>
+          <button type="button" class="btn btn-chico" data-filtro-admin="pendiente">Pendientes</button>
+          <button type="button" class="btn btn-chico" data-filtro-admin="confirmada">Confirmadas</button>
+          <button type="button" class="btn btn-chico" data-filtro-admin="cancelada">Canceladas</button>
+        </div>
+      </div>
+      <div id="lista-admin-citas"><p>Cargando citas…</p></div>
+
+      <h3>Clientas</h3>
+      <p class="nota">Todas las clientas registradas, de la más reciente a la primera.</p>
+      <div id="lista-admin-usuarios"><p>Cargando clientas…</p></div>
+    </section>
+  </main>
+
+  <footer id="contacto"></footer>
+</body>
+</html>

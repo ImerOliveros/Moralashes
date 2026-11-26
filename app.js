@@ -73,6 +73,7 @@ function elegirEsmalte(esmalte, boton) {
 }
 
 function pintarEsmaltes() {
+  if (!$("#esmaltes") || !$("#nombre-esmalte")) return;
   ESMALTES.forEach((esmalte, indice) => {
     const boton = document.createElement("button");
 
@@ -106,40 +107,41 @@ function pintarEsmaltes() {
 }
 
 function pintarServicios() {
-  $("#lista-servicios").innerHTML = SERVICIOS.map(
-    (servicio, indice) => {
-      const meta = [servicio.precio, servicio.duracion].filter(Boolean).join(" · ");
-      return `
+  const lista = $("#lista-servicios");
+  const selector = $("#servicio");
+  if (lista) {
+    lista.innerHTML = SERVICIOS.map(
+      (servicio, indice) => {
+        const meta = [servicio.precio, servicio.duracion].filter(Boolean).join(" · ");
+        return `
       <article class="servicio">
         <div><span class="servicio-numero">0${indice + 1}</span><h3>${servicio.nombre}</h3></div>
         <p>${servicio.texto}</p>
         ${meta ? `<p class="servicio-meta"><strong>${meta}</strong></p>` : ""}
-        <a href="#reservar" data-servicio="${servicio.nombre}">Pedir cita</a>
+        <a href="panel.html?servicio=${encodeURIComponent(servicio.nombre)}" data-servicio="${servicio.nombre}">Pedir cita</a>
       </article>
     `;
-    }
-  ).join("");
-
-  $("#servicio").innerHTML = SERVICIOS.map(
+      }
+    ).join("");
+  }
+  if (!selector) return;
+  selector.innerHTML = SERVICIOS.map(
     (servicio) => `<option value="${servicio.nombre}">${servicio.nombre}</option>`
   ).join("");
 
   const actualizarPlaceholder = () => {
-    const servicio = SERVICIOS.find((opcion) => opcion.nombre === $("#servicio").value);
-    $("#notas").placeholder = servicio.placeholder;
+    const notas = $("#notas");
+    const servicio = SERVICIOS.find((opcion) => opcion.nombre === selector.value);
+    if (notas && servicio) notas.placeholder = servicio.placeholder;
   };
 
-  $("#servicio").addEventListener("change", actualizarPlaceholder);
+  selector.addEventListener("change", actualizarPlaceholder);
+  // Preselección cuando se llega desde un "Pedir cita" de la página principal.
+  const pedido = new URLSearchParams(location.search).get("servicio");
+  if (pedido && SERVICIOS.some((opcion) => opcion.nombre === pedido)) {
+    selector.value = pedido;
+  }
   actualizarPlaceholder();
-
-  $("#lista-servicios").addEventListener("click", (evento) => {
-    const enlace = evento.target.closest("a[data-servicio]");
-
-    if (enlace) {
-      $("#servicio").value = enlace.dataset.servicio;
-      actualizarPlaceholder();
-    }
-  });
 }
 
 function pintarResenas() {
@@ -161,6 +163,7 @@ function pintarResenas() {
 
 function mostrarErrorCita(mensaje) {
   const error = $("#error-cita");
+  if (!error) return;
   error.textContent = mensaje;
   error.hidden = !mensaje;
 }
@@ -248,15 +251,24 @@ async function enviarPorWhatsApp(evento) {
 }
 
 function pintarDatosDelNegocio() {
-  $("#logo").textContent = CONFIG.nombre;
-  $("#ubicacion-preview").textContent = CONFIG.ubicacion;
-  $("#instagram-link").href = `https://instagram.com/${CONFIG.instagram}`;
-  $("#instagram-link").textContent = `@${CONFIG.instagram}`;
+  const logo = $("#logo");
+  if (logo) logo.textContent = CONFIG.nombre;
+  const ubicacion = $("#ubicacion-preview");
+  if (ubicacion) ubicacion.textContent = CONFIG.ubicacion;
+  const instagram = $("#instagram-link");
+  if (instagram) {
+    instagram.href = `https://instagram.com/${CONFIG.instagram}`;
+    instagram.textContent = `@${CONFIG.instagram}`;
+  }
 
   const mensajeResena = "Hola, ya tuve una cita en Moralashes y me gustaría compartir mi experiencia. Mi reseña es:";
-  $("#resena-link").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensajeResena)}`;
+  const resenaLink = $("#resena-link");
+  if (resenaLink) {
+    resenaLink.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensajeResena)}`;
+  }
 
-  $("#contacto").innerHTML = `
+  const contacto = $("#contacto");
+  if (contacto) contacto.innerHTML = `
     <div class="footer-contenido">
       <div>
         <h3>${CONFIG.nombre}</h3>
@@ -286,7 +298,8 @@ function pintarDatosDelNegocio() {
     String(hoy.getMonth() + 1).padStart(2, "0"),
     String(hoy.getDate()).padStart(2, "0")
   ].join("-");
-  $("#fecha").min = fechaLocal;
+  const fecha = $("#fecha");
+  if (fecha) fecha.min = fechaLocal;
 }
 
 function crearWhatsAppFlotante() {
@@ -306,4 +319,4 @@ pintarEsmaltes();
 pintarServicios();
 pintarResenas();
 crearWhatsAppFlotante();
-$("#form-cita").addEventListener("submit", enviarPorWhatsApp);
+$("#form-cita")?.addEventListener("submit", enviarPorWhatsApp);

@@ -1512,3 +1512,41 @@ footer a {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Páginas conectadas: acceso y panel ---------- */
+
+/* El atributo hidden siempre debe ocultar, aunque el elemento tenga
+   una regla display propia (por ejemplo, display: grid). Sin esto,
+   los formularios de acceso seguían viéndose con la sesión iniciada. */
+[hidden] {
+  display: none !important;
+}
+
+/* Portada compacta de las páginas internas */
+.hero-compacto {
+  padding-bottom: 44px;
+}
+
+.hero-compacto .hero-contenido {
+  padding-top: 18px;
+}
+
+/* Página de acceso: columna centrada */
+.auth-main {
+  max-width: 960px;
+}
+
+/* Encabezado del panel de la clienta */
+.panel-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-bottom: 8px;
+}
+
+.panel-encabezado .nota {
+  flex: 1 1 260px;
+  margin: 0;
+}

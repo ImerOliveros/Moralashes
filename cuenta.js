@@ -9,6 +9,10 @@
   const configurado = Boolean(cfg.url && cfg.anonKey && window.supabase);
   const ADMIN_EMAIL = "oliverosimer92@gmail.com";
   const $ = (s) => document.querySelector(s);
+  const pagina = document.body?.dataset?.pagina || "index";
+  const irA = (url) => {
+    if (!location.pathname.endsWith(url)) location.href = url;
+  };
 
   // Escapa valores que vienen de la base antes de meterlos en innerHTML,
   // para que un nombre o una nota con < > & no ejecute código en el navegador.
@@ -33,6 +37,10 @@
   // Sin Supabase configurado: los formularios no recargan la página,
   // solo muestran el aviso explicativo.
   if (!configurado) {
+    if (pagina === "panel") {
+      irA("login.html");
+      return;
+    }
     const aviso = $("#cuenta-aviso");
     if (aviso) {
       aviso.hidden = false;
@@ -70,24 +78,33 @@
   }
 
   function pintarSesion() {
-    const sesion = $("#cuenta-sesion");
-    const sinSesion = $("#cuenta-sin-sesion");
-    const conSesion = $("#cuenta-con-sesion");
-    const admin = $("#admin");
-    const navAdmin = $("#nav-admin");
-    if (!sesion || !sinSesion || !conSesion) return;
-    if (sesionActual) {
-      sesion.textContent = `Sesión iniciada como ${sesionActual.user.email}.`;
-      sinSesion.hidden = true;
-      conSesion.hidden = false;
-    } else {
-      sesion.textContent = "Sin sesión. Crea tu cuenta o inicia sesión para reservar en la página.";
-      sinSesion.hidden = false;
-      conSesion.hidden = true;
-    }
     const adminActivo = esAdmin();
-    if (admin) admin.hidden = !adminActivo;
+    // Menú de la página principal: cambia según haya sesión o no.
+    const navCuenta = $("#nav-cuenta");
+    if (navCuenta) {
+      navCuenta.textContent = sesionActual ? "Mi cuenta" : "Iniciar sesión";
+      navCuenta.href = sesionActual ? "panel.html" : "login.html";
+    }
+    const navAdmin = $("#nav-admin");
     if (navAdmin) navAdmin.hidden = !adminActivo;
+    // Con sesión, la página de acceso ya no tiene nada que hacer: al panel.
+    if (pagina === "login" && sesionActual) {
+      irA("panel.html");
+      return;
+    }
+    // Sin sesión, el panel no se puede ver: a la página de acceso.
+    if (pagina === "panel" && !sesionActual) {
+      irA("login.html");
+      return;
+    }
+    const sesion = $("#cuenta-sesion");
+    if (sesion) {
+      sesion.textContent = sesionActual
+        ? `Sesión iniciada como ${sesionActual.user.email}.`
+        : "Sin sesión. Crea tu cuenta o inicia sesión para reservar en la página.";
+    }
+    const admin = $("#admin");
+    if (admin) admin.hidden = !adminActivo;
     cargarMisCitas();
     if (sesionActual) cargarPerfilNombre();
     if (adminActivo) cargarAdmin();
@@ -111,7 +128,7 @@
       return;
     }
     if (!data.length) {
-      lista.innerHTML = "<p>Todavía no tienes citas. Pide la primera en el formulario de abajo.</p>";
+      lista.innerHTML = "<p>Todavía no tienes citas. Pide la primera en el formulario de arriba.</p>";
       return;
     }
     lista.innerHTML = data
@@ -397,7 +414,6 @@
         "Para reservar en la página primero crea tu cuenta o inicia sesión en \"Mi cuenta\".",
         true
       );
-      document.querySelector("#cuenta")?.scrollIntoView({ behavior: "smooth" });
       return true; // true = ya se atendió (con el aviso); no abrir WhatsApp de sorpresa.
     }
     const { error } = await supabase.from("citas").insert({
