@@ -368,7 +368,7 @@ h1 {
 ========================= */
 
 main {
-  max-width: 1040px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 0 6vw;
 }
@@ -445,6 +445,11 @@ section {
 .servicio h3 {
   font-size: 1.5rem;
   margin: 0 0 10px;
+  min-height: 2.6em;
+}
+
+.servicio > p:not(.servicio-meta) {
+  flex: 1;
 }
 
 .servicio p {
@@ -493,6 +498,11 @@ section {
   gap: 16px;
 }
 
+.galeria .foto-trabajo:first-child {
+  grid-column: span 2;
+  grid-row: span 1;
+}
+
 .foto-trabajo {
   position: relative;
   min-width: 0;
@@ -505,7 +515,7 @@ section {
 }
 
 .foto-trabajo:first-child {
-  grid-row: span 2;
+  grid-row: span 1;
 }
 
 .foto-trabajo img {
@@ -563,6 +573,8 @@ section {
 
 .resena {
   position: relative;
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 28px 24px 22px;
   border: 1px solid var(--line);
@@ -582,6 +594,7 @@ section {
 }
 
 .resena p {
+  flex: 1;
   margin: 0 0 12px;
   font-size: 1.02rem;
   line-height: 1.6;
@@ -589,7 +602,7 @@ section {
 
 .resena footer {
   padding: 0;
-  margin: 0;
+  margin: auto 0 0;
   background: none;
   color: var(--muted);
   font-size: 0.9rem;
@@ -731,6 +744,8 @@ form .btn {
 }
 
 .paso-reserva {
+  display: flex;
+  flex-direction: column;
   padding: 26px 24px 22px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -760,6 +775,11 @@ form .btn {
 .paso-reserva h3 {
   margin: 0 0 5px;
   font-size: 1.18rem;
+  min-height: 2.6em;
+}
+
+.paso-reserva p {
+  flex: 1;
 }
 
 .paso-reserva p {
@@ -801,7 +821,7 @@ form .btn {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-  align-items: stretch;
+  align-items: start;
 }
 
 #cuenta-sin-sesion form h3 {
@@ -1055,6 +1075,7 @@ form .btn {
 /* Formulario de reserva: la tarjeta protagonista */
 #form-cita {
   max-width: 720px;
+  margin: 0 auto;
   padding: 42px 40px;
 }
 
@@ -1085,6 +1106,8 @@ form .btn {
 }
 
 .info-item {
+  display: flex;
+  flex-direction: column;
   padding: 30px 28px;
   border: 1px solid var(--line);
   border-radius: 20px;
@@ -1117,8 +1140,13 @@ form .btn {
 }
 
 .info-item p {
+  flex: 1;
   color: var(--muted);
   margin: 0 0 12px;
+}
+
+.info-item a {
+  margin-top: auto;
 }
 
 .info-item a {
@@ -1141,7 +1169,7 @@ footer {
 }
 
 .footer-contenido {
-  max-width: 1040px;
+  max-width: 1180px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1173,11 +1201,12 @@ footer a {
 }
 
 .footer-final {
-  max-width: 1040px;
+  max-width: 1180px;
   margin: 44px auto 0;
   padding-top: 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.2);
   font-size: 0.85rem;
+  text-align: center;
   opacity: 0.7;
 }
 
@@ -1319,6 +1348,11 @@ footer a {
   .galeria {
     grid-template-rows: repeat(2, 210px);
     gap: 10px;
+  }
+
+  .galeria .foto-trabajo:first-child {
+    grid-column: span 1;
+    grid-row: span 2;
   }
 
   .info-grid {
