@@ -9,6 +9,23 @@
     name="description"
     content="Uñas, keratina y rizado de pestañas en Terrazas del Valle. Elige tu servicio y agenda tu cita por WhatsApp."
   >
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:title" content="Moralashes | Uñas, keratina y rizado de pestañas">
+  <meta property="og:description" content="Uñas, keratina y rizado de pestañas en Terrazas del Valle, Tijuana. Agenda tu cita por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="Imagen1.jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Moralashes",
+    "description": "Uñas, keratina y rizado de pestañas en Terrazas del Valle, Tijuana.",
+    "address": { "@type": "PostalAddress", "addressLocality": "Tijuana", "addressRegion": "B.C.", "addressCountry": "MX" },
+    "openingHours": ["Fr 10:00-18:00", "Sa 10:00-18:00", "Su 10:00-18:00"],
+    "telephone": "+52 661 233 3334"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -55,7 +72,13 @@
       <p class="section-intro">
         Elige tu servicio favorito y cuéntame cómo te gustaría tu cita.
       </p>
-      <div id="lista-servicios"></div>
+      <div id="lista-servicios">
+        <noscript>
+          <article class="servicio"><h3>Uñas</h3><p>Manicure y diseños para llevar en tus manos un estilo muy tuyo.</p></article>
+          <article class="servicio"><h3>Keratina</h3><p>Un tratamiento para ayudar a que tu cabello se sienta más suave y manejable.</p></article>
+          <article class="servicio"><h3>Rizado de pestañas</h3><p>Realza tu mirada con un rizado natural para tus pestañas.</p></article>
+        </noscript>
+      </div>
     </section>
 
     <section id="trabajos">
@@ -88,6 +111,7 @@
 
     <section class="resenas" id="resenas">
       <p class="seccion-etiqueta">TU EXPERIENCIA IMPORTA</p>
+      <div id="lista-resenas"></div>
       <div class="resenas-contenido">
         <div>
           <h2>¿Ya te atendiste conmigo?</h2>
@@ -105,9 +129,10 @@
     <section id="reservar">
       <p class="seccion-etiqueta">RESERVA TU CITA</p>
       <h2>Tu momento para consentirte</h2>
-      <p class="nota">Llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+      <p class="nota">Llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. Atendemos viernes, sábado y domingo de 10:00 AM a 6:00 PM.</p>
+      <p id="error-cita" class="error-cita" role="alert" hidden></p>
 
-      <form id="form-cita">
+      <form id="form-cita" novalidate>
         <label for="nombre">Tu nombre
           <input id="nombre" name="nombre" required autocomplete="name" placeholder="Escribe tu nombre">
         </label>
@@ -118,10 +143,10 @@
 
         <div class="form-dos-columnas">
           <label for="fecha">Fecha que te gustaría
-            <input id="fecha" name="fecha" type="date">
+            <input id="fecha" name="fecha" type="date" required>
           </label>
           <label for="hora">Hora aproximada
-            <input id="hora" name="hora" type="time">
+            <input id="hora" name="hora" type="time" min="10:00" max="18:00" required>
           </label>
         </div>
 

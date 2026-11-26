@@ -14,21 +14,37 @@ const SERVICIOS = [
   {
     nombre: "Uñas",
     texto: "Manicure y diseños para llevar en tus manos un estilo muy tuyo.",
+    // Datos de prueba: reemplazar por precio y duración reales antes de publicar
+    precio: "$350",
+    duracion: "1 h 30 min",
     mensajeCita: "Me gustaría platicar sobre el diseño que tengo en mente y consultar disponibilidad.",
     placeholder: "Cuéntame el color, diseño o idea que tienes en mente..."
   },
   {
     nombre: "Keratina",
     texto: "Un tratamiento para ayudar a que tu cabello se sienta más suave y manejable.",
+    // Datos de prueba: reemplazar por precio y duración reales antes de publicar
+    precio: "$850",
+    duracion: "2 h",
     mensajeCita: "Me gustaría conocer el precio y los detalles del tratamiento de keratina.",
     placeholder: "Si quieres, cuéntame qué te gustaría saber sobre el tratamiento..."
   },
   {
     nombre: "Rizado de pestañas",
     texto: "Realza tu mirada con un rizado natural para tus pestañas.",
+    // Datos de prueba: reemplazar por precio y duración reales antes de publicar
+    precio: "$280",
+    duracion: "45 min",
     mensajeCita: "Me gustaría conocer el precio y los detalles del rizado de pestañas.",
     placeholder: "Cuéntame si tienes alguna duda o el efecto que te gustaría..."
   }
+];
+
+// Reseñas de prueba: reemplazar por reseñas reales antes de publicar
+const RESENAS = [
+  { texto: "Me encantó el resultado, mis uñas quedaron hermosas y duraron muchísimo.", nombre: "Ana", servicio: "Uñas" },
+  { texto: "La keratina me dejó el cabello súper suave y manejable, vale totalmente la pena.", nombre: "Valeria", servicio: "Keratina" },
+  { texto: "El rizado me dejó la mirada increíble, súper natural. Volveré seguro.", nombre: "Fernanda", servicio: "Rizado de pestañas" }
 ];
 
 const ESMALTES = [
@@ -91,13 +107,17 @@ function pintarEsmaltes() {
 
 function pintarServicios() {
   $("#lista-servicios").innerHTML = SERVICIOS.map(
-    (servicio, indice) => `
+    (servicio, indice) => {
+      const meta = [servicio.precio, servicio.duracion].filter(Boolean).join(" · ");
+      return `
       <article class="servicio">
         <div><span class="servicio-numero">0${indice + 1}</span><h3>${servicio.nombre}</h3></div>
         <p>${servicio.texto}</p>
+        ${meta ? `<p class="servicio-meta"><strong>${meta}</strong></p>` : ""}
         <a href="#reservar" data-servicio="${servicio.nombre}">Pedir cita</a>
       </article>
-    `
+    `;
+    }
   ).join("");
 
   $("#servicio").innerHTML = SERVICIOS.map(
@@ -122,15 +142,60 @@ function pintarServicios() {
   });
 }
 
+function pintarResenas() {
+  const contenedor = $("#lista-resenas");
+  if (!contenedor) return;
+  if (!RESENAS.length) {
+    contenedor.innerHTML = "";
+    return;
+  }
+  contenedor.innerHTML = RESENAS.map(
+    (resena) => `
+      <blockquote class="resena">
+        <p>“${resena.texto}”</p>
+        <footer>— ${resena.nombre}${resena.servicio ? ` · ${resena.servicio}` : ""}</footer>
+      </blockquote>
+    `
+  ).join("");
+}
+
+function mostrarErrorCita(mensaje) {
+  const error = $("#error-cita");
+  error.textContent = mensaje;
+  error.hidden = !mensaje;
+}
+
 function enviarPorWhatsApp(evento) {
   evento.preventDefault();
+  mostrarErrorCita("");
 
   const nombre = $("#nombre").value.trim();
   const servicio = $("#servicio").value;
   const fechaInput = $("#fecha").value;
   const hora = $("#hora").value;
   const notas = $("#notas").value.trim();
-  const fecha = fechaInput ? fechaInput.split("-").reverse().join("/") : "";
+
+  if (!nombre) {
+    mostrarErrorCita("Escribe tu nombre para poder agendar tu cita.");
+    return;
+  }
+  if (!fechaInput || !hora) {
+    mostrarErrorCita("Elige una fecha y una hora para tu cita.");
+    return;
+  }
+  // Solo viernes (5), sábado (6) y domingo (0). Se usa mediodía local para evitar desfases de zona horaria.
+  const fechaElegida = new Date(`${fechaInput}T12:00:00`);
+  const dia = fechaElegida.getDay();
+  if (![0, 5, 6].includes(dia)) {
+    mostrarErrorCita("Atendemos solo viernes, sábado y domingo. Elige una fecha en esos días.");
+    return;
+  }
+  if (hora < "10:00" || hora > "18:00") {
+    mostrarErrorCita("El horario de atención es de 10:00 AM a 6:00 PM. Elige una hora dentro de ese rango.");
+    return;
+  }
+
+  const fecha = fechaInput.split("-").reverse().join("/");
   const datosServicio = SERVICIOS.find((opcion) => opcion.nombre === servicio);
 
   const partesMensaje = [
@@ -212,5 +277,6 @@ function crearWhatsAppFlotante() {
 pintarDatosDelNegocio();
 pintarEsmaltes();
 pintarServicios();
+pintarResenas();
 crearWhatsAppFlotante();
 $("#form-cita").addEventListener("submit", enviarPorWhatsApp);
