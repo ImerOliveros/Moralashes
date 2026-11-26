@@ -33,7 +33,10 @@
     href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap"
   >
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="supabase/config.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="cuenta.js" defer></script>
 </head>
 
 <body>
@@ -45,6 +48,7 @@
         <a href="#trabajos">Mis trabajos</a>
         <a href="#resenas">Reseñas</a>
         <a href="#informacion">Ubicación</a>
+        <a href="#cuenta">Mi cuenta</a>
         <a class="btn btn-chico" href="#reservar">Pedir cita</a>
       </div>
     </nav>
@@ -126,10 +130,59 @@
       </div>
     </section>
 
+    <section id="cuenta">
+      <p class="seccion-etiqueta">MI CUENTA</p>
+      <h2>Reserva con tu cuenta</h2>
+      <p class="nota">Crea tu cuenta con correo y contraseña para pedir tu cita en la página y ver tus citas. Sin cuenta, la cita se sigue pidiendo por WhatsApp.</p>
+      <p id="cuenta-aviso" class="nota" hidden></p>
+      <p id="cuenta-sesion" class="nota"></p>
+      <p id="mensaje-cuenta" class="error-cita" role="alert" hidden></p>
+
+      <div id="cuenta-sin-sesion">
+        <form id="form-registro" novalidate>
+          <h3>Crear cuenta</h3>
+          <label for="registro-nombre">Tu nombre
+            <input id="registro-nombre" name="nombre" required autocomplete="name" placeholder="Escribe tu nombre">
+          </label>
+          <label for="registro-telefono">Teléfono
+            <input id="registro-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Opcional">
+          </label>
+          <label for="registro-correo">Correo
+            <input id="registro-correo" name="correo" type="email" required autocomplete="email" placeholder="tu@correo.com">
+          </label>
+          <label for="registro-contrasena">Contraseña
+            <input id="registro-contrasena" name="contrasena" type="password" required autocomplete="new-password" placeholder="Mínimo 6 caracteres">
+          </label>
+          <button class="btn" type="submit">Crear mi cuenta</button>
+        </form>
+
+        <form id="form-login" novalidate>
+          <h3>Ya tengo cuenta</h3>
+          <label for="login-correo">Correo
+            <input id="login-correo" name="correo" type="email" required autocomplete="email" placeholder="tu@correo.com">
+          </label>
+          <label for="login-contrasena">Contraseña
+            <input id="login-contrasena" name="contrasena" type="password" required autocomplete="current-password">
+          </label>
+          <button class="btn" type="submit">Iniciar sesión</button>
+        </form>
+      </div>
+
+      <div id="cuenta-con-sesion" hidden>
+        <button class="btn" type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <section id="mis-citas">
+      <p class="seccion-etiqueta">MIS CITAS</p>
+      <h2>Tus citas</h2>
+      <div id="lista-mis-citas"><p>Inicia sesión para ver tus citas.</p></div>
+    </section>
+
     <section id="reservar">
       <p class="seccion-etiqueta">RESERVA TU CITA</p>
       <h2>Tu momento para consentirte</h2>
-      <p class="nota">Llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. Atendemos viernes, sábado y domingo de 10:00 AM a 6:00 PM.</p>
+      <p class="nota">Con sesión iniciada, tu cita se guarda en la página y queda como pendiente. Sin sesión, llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. Atendemos viernes, sábado y domingo de 10:00 AM a 6:00 PM.</p>
       <p id="error-cita" class="error-cita" role="alert" hidden></p>
 
       <form id="form-cita" novalidate>

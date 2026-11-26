@@ -915,3 +915,42 @@ footer a {
     grid-template-columns: 1fr;
   }
 }
+
+/* Cuenta y Mis citas (Supabase, borrador) */
+#cuenta-sin-sesion {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+#cuenta-sin-sesion form h3 {
+  margin: 0 0 4px;
+}
+
+.exito-cita {
+  margin: -6px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #e9f7ee;
+  color: #1e6b34;
+  font-weight: 600;
+}
+
+.cita {
+  padding: 16px 18px;
+  margin: 0 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cita p {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 750px) {
+  #cuenta-sin-sesion {
+    grid-template-columns: 1fr;
+  }
+}

@@ -165,7 +165,7 @@ function mostrarErrorCita(mensaje) {
   error.hidden = !mensaje;
 }
 
-function enviarPorWhatsApp(evento) {
+async function enviarPorWhatsApp(evento) {
   evento.preventDefault();
   mostrarErrorCita("");
 
@@ -193,6 +193,15 @@ function enviarPorWhatsApp(evento) {
   if (hora < "10:00" || hora > "18:00") {
     mostrarErrorCita("El horario de atención es de 10:00 AM a 6:00 PM. Elige una hora dentro de ese rango.");
     return;
+  }
+
+  // Si Supabase está configurado, la cita se guarda en la base de datos (cuenta.js).
+  // reservarEnSupabase devuelve true cuando ya atendió la petición
+  // (guardada, aviso de sesión o error mostrado); solo si devuelve false
+  // se sigue al flujo anterior de WhatsApp.
+  if (typeof window.reservarEnSupabase === "function") {
+    const atendida = await window.reservarEnSupabase({ nombre, servicio, fecha: fechaInput, hora, notas });
+    if (atendida) return;
   }
 
   const fecha = fechaInput.split("-").reverse().join("/");
