@@ -135,102 +135,134 @@
 
     <section id="cuenta">
       <p class="seccion-etiqueta">MI CUENTA</p>
-      <h2>Reserva con tu cuenta</h2>
-      <p class="nota">Crea tu cuenta con correo y contraseña para pedir tu cita en la página y ver tus citas. Sin cuenta, la cita se sigue pidiendo por WhatsApp.</p>
+      <h2>Tu cuenta, tu cita</h2>
+      <p class="nota">Crea tu cuenta una sola vez y reserva cuando quieras, sin escribir por WhatsApp cada vez. Tu cita queda guardada aquí y te la confirmamos por WhatsApp.</p>
       <p id="cuenta-aviso" class="nota" hidden></p>
       <noscript><p class="nota">Para crear tu cuenta y reservar en la página necesitas activar JavaScript. Sin JavaScript, pide tu cita por WhatsApp.</p></noscript>
       <p id="cuenta-sesion" class="nota"></p>
       <p id="mensaje-cuenta" class="error-cita" role="alert" hidden></p>
 
+      <ol class="pasos-reserva">
+        <li class="paso-reserva">
+          <span class="paso-numero" aria-hidden="true">1</span>
+          <h3>Crea tu cuenta</h3>
+          <p>Tu nombre, tu correo y una contraseña. Un minuto y listo.</p>
+        </li>
+        <li class="paso-reserva">
+          <span class="paso-numero" aria-hidden="true">2</span>
+          <h3>Elige tu momento</h3>
+          <p>Servicio, día y hora: viernes, sábado o domingo, de 10 a 6.</p>
+        </li>
+        <li class="paso-reserva">
+          <span class="paso-numero" aria-hidden="true">3</span>
+          <h3>Te confirmo por WhatsApp</h3>
+          <p>Tu cita queda pendiente y te aviso por WhatsApp cuando esté confirmada.</p>
+        </li>
+      </ol>
+
       <div id="cuenta-sin-sesion">
-        <form id="form-registro" novalidate>
-          <h3>Crear cuenta</h3>
-          <label for="registro-nombre">Tu nombre
-            <input id="registro-nombre" name="nombre" required autocomplete="name" placeholder="Escribe tu nombre">
+        <form id="form-registro" class="form-cuenta" novalidate>
+          <h3>Crea tu cuenta</h3>
+          <p class="form-sub">Para pedir tu cita en la página y ver tus citas.</p>
+          <label for="registro-nombre"><span class="campo-etiqueta">Tu nombre</span>
+            <input id="registro-nombre" name="nombre" required autocomplete="name" placeholder="¿Cómo te llamamos?">
           </label>
-          <label for="registro-telefono">Teléfono
-            <input id="registro-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Opcional">
+          <label for="registro-telefono"><span class="campo-etiqueta">Teléfono</span>
+            <input id="registro-telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Para avisarte por WhatsApp (opcional)">
           </label>
-          <label for="registro-correo">Correo
+          <label for="registro-correo"><span class="campo-etiqueta">Correo</span>
             <input id="registro-correo" name="correo" type="email" required autocomplete="email" placeholder="tu@correo.com">
           </label>
-          <label for="registro-contrasena">Contraseña
+          <label for="registro-contrasena"><span class="campo-etiqueta">Contraseña</span>
             <input id="registro-contrasena" name="contrasena" type="password" required autocomplete="new-password" placeholder="Mínimo 6 caracteres">
           </label>
           <button class="btn" type="submit">Crear mi cuenta</button>
         </form>
 
-        <form id="form-login" novalidate>
-          <h3>Ya tengo cuenta</h3>
-          <label for="login-correo">Correo
+        <form id="form-login" class="form-cuenta" novalidate>
+          <h3>Qué bueno verte</h3>
+          <p class="form-sub">Inicia sesión para ver tus citas y pedir una nueva.</p>
+          <label for="login-correo"><span class="campo-etiqueta">Correo</span>
             <input id="login-correo" name="correo" type="email" required autocomplete="email" placeholder="tu@correo.com">
           </label>
-          <label for="login-contrasena">Contraseña
-            <input id="login-contrasena" name="contrasena" type="password" required autocomplete="current-password">
+          <label for="login-contrasena"><span class="campo-etiqueta">Contraseña</span>
+            <input id="login-contrasena" name="contrasena" type="password" required autocomplete="current-password" placeholder="Tu contraseña">
           </label>
           <button class="btn" type="submit">Iniciar sesión</button>
         </form>
       </div>
 
       <div id="cuenta-con-sesion" hidden>
-        <button class="btn" type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
+        <p>Ya estás dentro. Pide tu cita abajo o revisa tus citas.</p>
+        <button class="btn btn-secundario" type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
       </div>
     </section>
 
     <section id="mis-citas">
       <p class="seccion-etiqueta">MIS CITAS</p>
-      <h2>Tus citas</h2>
+      <h2>Tus citas, en un solo lugar</h2>
+      <p class="nota">Aquí aparecen tus citas: las pendientes, las confirmadas y las canceladas. Si necesitas cambiar algo, escríbeme por WhatsApp.</p>
       <div id="lista-mis-citas"><p>Inicia sesión para ver tus citas.</p></div>
     </section>
 
     <section id="admin" hidden>
       <p class="seccion-etiqueta">ADMINISTRACIÓN</p>
-      <h2>Administrar citas y clientas</h2>
-      <p class="nota">Solo visible para el administrador. Aquí ves todas las citas y todas las clientas registradas, sin entrar a Supabase.</p>
+      <h2>Panel del salón</h2>
+      <p class="nota">Todo lo del día en un vistazo: confirma, cambia o cancela sin entrar a Supabase.</p>
       <p id="mensaje-admin" class="error-cita" role="alert" hidden></p>
 
-      <h3>Todas las citas</h3>
-      <div class="grupo-botones" role="group" aria-label="Filtrar citas">
-        <button type="button" class="btn btn-chico filtro-activo" data-filtro-admin="todas">Todas</button>
-        <button type="button" class="btn btn-chico" data-filtro-admin="pendiente">Pendientes</button>
-        <button type="button" class="btn btn-chico" data-filtro-admin="confirmada">Confirmadas</button>
-        <button type="button" class="btn btn-chico" data-filtro-admin="cancelada">Canceladas</button>
+      <h3>Citas del salón</h3>
+      <div class="admin-barra">
+        <div class="grupo-botones" role="group" aria-label="Filtrar citas">
+          <button type="button" class="btn btn-chico filtro-activo" data-filtro-admin="todas">Todas</button>
+          <button type="button" class="btn btn-chico" data-filtro-admin="pendiente">Pendientes</button>
+          <button type="button" class="btn btn-chico" data-filtro-admin="confirmada">Confirmadas</button>
+          <button type="button" class="btn btn-chico" data-filtro-admin="cancelada">Canceladas</button>
+        </div>
       </div>
       <div id="lista-admin-citas"><p>Cargando citas…</p></div>
 
-      <h3>Clientas registradas</h3>
+      <h3>Clientas</h3>
+      <p class="nota">Todas las clientas registradas, de la más reciente a la primera.</p>
       <div id="lista-admin-usuarios"><p>Cargando clientas…</p></div>
     </section>
 
     <section id="reservar">
       <p class="seccion-etiqueta">RESERVA TU CITA</p>
-      <h2>Tu momento para consentirte</h2>
-      <p class="nota">Con sesión iniciada, tu cita se guarda en la página y queda como pendiente. Sin sesión, llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. Atendemos viernes, sábado y domingo de 10:00 AM a 6:00 PM.</p>
+      <h2>Elige tu momento</h2>
+      <p class="nota">Con sesión iniciada, tu cita se guarda aquí y queda pendiente. Sin sesión, se abre WhatsApp con tu mensaje listo. Atendemos viernes, sábado y domingo de 10:00 AM a 6:00 PM, en Terrazas del Valle.</p>
       <p id="error-cita" class="error-cita" role="alert" hidden></p>
 
       <form id="form-cita" novalidate>
-        <label for="nombre">Tu nombre
-          <input id="nombre" name="nombre" required autocomplete="name" placeholder="Escribe tu nombre">
+        <div class="form-cita-encabezado">
+          <h3>Tu cita, a tu medida</h3>
+          <p class="form-sub">Cuéntame qué te gustaría y cuándo, y la apartamos.</p>
+        </div>
+
+        <label for="nombre"><span class="campo-etiqueta">Tu nombre</span>
+          <input id="nombre" name="nombre" required autocomplete="name" placeholder="¿Cómo te llamamos?">
         </label>
 
-        <label for="servicio">Servicio
+        <label for="servicio"><span class="campo-etiqueta">¿Qué te hacemos hoy?</span>
           <select id="servicio" name="servicio" required></select>
+          <span class="campo-ayuda">Uñas $350 · 1 h 30 min &nbsp;—&nbsp; Keratina $850 · 2 h &nbsp;—&nbsp; Rizado $280 · 45 min</span>
         </label>
 
         <div class="form-dos-columnas">
-          <label for="fecha">Fecha que te gustaría
+          <label for="fecha"><span class="campo-etiqueta">El día</span>
             <input id="fecha" name="fecha" type="date" required>
           </label>
-          <label for="hora">Hora aproximada
+          <label for="hora"><span class="campo-etiqueta">La hora</span>
             <input id="hora" name="hora" type="time" min="10:00" max="18:00" required>
           </label>
         </div>
 
-        <label for="notas">Algo más que debamos saber
-          <textarea id="notas" name="notas" rows="3" placeholder="Diseño, color, referencia..."></textarea>
+        <label for="notas"><span class="campo-etiqueta">Cuéntame tu idea</span>
+          <textarea id="notas" name="notas" rows="3" placeholder="Color, diseño, referencia o lo que se te antoje…"></textarea>
         </label>
 
-        <button class="btn" type="submit">Enviar por WhatsApp</button>
+        <button class="btn btn-grande" type="submit">Pedir mi cita</button>
+        <p class="form-pie">Sin sesión, se abre WhatsApp con tu mensaje listo para enviar.</p>
       </form>
     </section>
 

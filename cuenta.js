@@ -119,7 +119,7 @@
         const fecha = String(cita.fecha).split("-").reverse().join("/");
         return `<article class="cita">
           <p><strong>${escapar(cita.servicio)}</strong> · ${fecha} · ${escapar(cita.hora)} h</p>
-          <p>Estado: <strong>${escapar(cita.estado)}</strong>${cita.notas ? ` · ${escapar(cita.notas)}` : ""}</p>
+          <p>Estado: <strong class="estado estado-${cita.estado}">${escapar(cita.estado)}</strong>${cita.notas ? ` · ${escapar(cita.notas)}` : ""}</p>
           ${cita.estado !== "cancelada"
             ? `<div class="grupo-botones"><button type="button" class="btn btn-chico" data-cancelar-cita="${cita.id}">Cancelar cita</button></div>`
             : ""}
@@ -170,7 +170,7 @@
         return `<article class="cita">
           <p><strong>${escapar(cita.servicio)}</strong> · ${fecha} · ${escapar(cita.hora)} h</p>
           <p>Clienta: ${nombreClienta(cita.user_id)}</p>
-          <p>Estado: <strong>${escapar(cita.estado)}</strong>${cita.notas ? ` · ${escapar(cita.notas)}` : ""}</p>
+          <p>Estado: <strong class="estado estado-${cita.estado}">${escapar(cita.estado)}</strong>${cita.notas ? ` · ${escapar(cita.notas)}` : ""}</p>
           <div class="grupo-botones">
             ${cita.estado === "pendiente"
               ? `<button type="button" class="btn btn-chico" data-admin-confirmar="${cita.id}">Confirmar</button>`

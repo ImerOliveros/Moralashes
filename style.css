@@ -658,12 +658,23 @@ select,
 textarea {
   width: 100%;
   font: inherit;
-  padding: 13px 15px;
+  font-size: 1.02rem;
+  padding: 15px 17px;
   border: 1.5px solid var(--line);
   background: #fff;
   color: var(--ink);
-  border-radius: 12px;
+  border-radius: 14px;
   transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 46px;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2326142a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  cursor: pointer;
 }
 
 input::placeholder,
@@ -675,7 +686,8 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--accent);
-  border-color: var(--ink);
+  border-color: var(--accent-deep);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 textarea {
@@ -687,6 +699,14 @@ form .btn {
   margin-top: 4px;
 }
 
+#form-cita .btn-grande {
+  justify-self: stretch;
+  width: 100%;
+  padding: 17px 30px;
+  font-size: 1.08rem;
+  text-align: center;
+}
+
 .form-dos-columnas {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -696,8 +716,87 @@ form .btn {
 
 /* =========================
    CUENTA, MIS CITAS Y ADMIN
+   La reserva con cuenta como un ritual, no un trámite:
+   pasos visibles, tarjetas cálidas y todo en color de esmalte.
 ========================= */
 
+/* Pasos: 1 cuenta, 2 elige, 3 listo */
+.pasos-reserva {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0 0 36px;
+  padding: 0;
+}
+
+.paso-reserva {
+  padding: 26px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 10px 26px rgba(38, 20, 42, 0.04);
+  transition: transform 0.25s, border-color 0.25s;
+}
+
+.paso-reserva:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.paso-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 800 1.2rem "Bricolage Grotesque", Figtree, sans-serif;
+}
+
+.paso-reserva h3 {
+  margin: 0 0 5px;
+  font-size: 1.18rem;
+}
+
+.paso-reserva p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+/* Textos pequeños dentro de los formularios */
+.form-sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.form-pie {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.campo-etiqueta {
+  font-weight: 700;
+}
+
+.campo-ayuda {
+  display: block;
+  margin-top: -2px;
+  color: var(--muted);
+  font-size: 0.87rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Formularios de cuenta: franja de color arriba */
 #cuenta-sin-sesion {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -707,6 +806,42 @@ form .btn {
 
 #cuenta-sin-sesion form h3 {
   margin: 0 0 4px;
+}
+
+.form-cuenta {
+  position: relative;
+  overflow: hidden;
+}
+
+.form-cuenta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--accent);
+}
+
+.form-cuenta .btn {
+  justify-self: stretch;
+  width: 100%;
+  text-align: center;
+}
+
+/* Sesión iniciada: tarjeta suave */
+#cuenta-con-sesion {
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--accent-soft);
+  box-shadow: 0 10px 26px rgba(38, 20, 42, 0.04);
+}
+
+#cuenta-con-sesion p {
+  margin: 0 0 16px;
+  font-size: 1.06rem;
+  font-weight: 600;
 }
 
 .error-cita {
@@ -729,22 +864,96 @@ form .btn {
   font-weight: 600;
 }
 
+/* Tarjetas de cita: fecha y servicio con presencia, estado como insignia */
 .cita {
-  padding: 20px 22px;
+  padding: 24px 24px 20px;
   margin: 0 0 14px;
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
+  border-left: 5px solid var(--accent);
   border-radius: 16px;
   background: var(--card);
   box-shadow: 0 8px 22px rgba(38, 20, 42, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cita:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(38, 20, 42, 0.07);
 }
 
 .cita p {
   margin: 0 0 6px;
 }
 
+.cita p:last-of-type {
+  margin-bottom: 0;
+}
+
+.cita p:first-child {
+  font-size: 1.14rem;
+  line-height: 1.5;
+}
+
+.cita p:first-child strong {
+  font-family: "Bricolage Grotesque", Figtree, sans-serif;
+  font-size: 1.32rem;
+  letter-spacing: -0.02em;
+}
+
+/* La insignia de estado: el <strong> de la línea de estado */
+.cita p:nth-of-type(2) {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.cita p:nth-of-type(2) strong,
+#lista-admin-citas .cita p:nth-of-type(3) strong {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+/* Color de la insignia según el estado de la cita */
+.cita strong.estado-pendiente {
+  background: #fdf3dd;
+  color: #8a6410;
+}
+
+.cita strong.estado-confirmada {
+  background: #e9f7ee;
+  color: #1e6b34;
+}
+
+.cita strong.estado-cancelada {
+  background: #f0eef0;
+  color: #6f5b6e;
+}
+
+#lista-admin-citas .cita p:nth-of-type(3) {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
 .cita .btn {
   margin: 4px 0;
+}
+
+/* Cancelar en Mis citas: discreto, no grita */
+#lista-mis-citas .cita .btn {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+#lista-mis-citas .cita .btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
 }
 
 .grupo-botones {
@@ -754,6 +963,7 @@ form .btn {
   margin: 14px 0 6px;
 }
 
+/* Panel de admin */
 #admin {
   background: var(--card);
   border: 1px solid var(--line);
@@ -763,8 +973,57 @@ form .btn {
 }
 
 #admin h3 {
-  margin: 30px 0 10px;
+  margin: 34px 0 12px;
   font-size: 1.35rem;
+}
+
+#admin h3:first-of-type {
+  margin-top: 8px;
+}
+
+.admin-barra {
+  margin: 0 0 24px;
+}
+
+.admin-barra .grupo-botones {
+  margin: 0;
+}
+
+/* Filtros tipo pastilla: neutros, el activo va en color de esmalte */
+#admin .grupo-botones .btn {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: none;
+}
+
+#admin .grupo-botones .btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-deep);
+  background: var(--accent-soft);
+}
+
+#admin .grupo-botones .filtro-activo,
+#admin .grupo-botones .filtro-activo:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+
+/* Lista de clientas: filas compactas */
+#lista-admin-usuarios .cita {
+  padding: 15px 20px;
+  border-left-width: 3px;
+  box-shadow: none;
+}
+
+#lista-admin-usuarios .cita p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+#lista-admin-usuarios .cita p strong {
+  font-size: 1.06rem;
 }
 
 .admin-cambio {
@@ -791,6 +1050,27 @@ form .btn {
 #cuenta-con-sesion .btn,
 #form-cita .btn {
   margin-top: 8px;
+}
+
+/* Formulario de reserva: la tarjeta protagonista */
+#form-cita {
+  max-width: 720px;
+  padding: 42px 40px;
+}
+
+.form-cita-encabezado {
+  margin-bottom: 4px;
+}
+
+.form-cita-encabezado h3 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+}
+
+#fecha,
+#hora {
+  font-size: 1.08rem;
+  font-weight: 600;
 }
 
 
@@ -1036,6 +1316,10 @@ footer a {
     grid-template-columns: 1fr;
   }
 
+  .pasos-reserva {
+    grid-template-columns: 1fr;
+  }
+
   #admin {
     padding: 30px 22px;
   }
@@ -1121,6 +1405,14 @@ footer a {
 
   #admin {
     padding: 24px 18px;
+  }
+
+  #form-cita {
+    padding: 28px 20px;
+  }
+
+  .paso-reserva {
+    padding: 20px 18px;
   }
 
   .grupo-botones .btn {
